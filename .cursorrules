@@ -1,0 +1,50 @@
+name: AIOK Site Cursor Rules
+version: 1
+
+# 语言与风格
+- 所有对话与文档统一使用中文。
+- 常量名使用全大写+下划线（如：MAX_PAGE_SIZE）。
+- 函数名使用小驼峰（如：getUserList）。
+- 变量名使用小驼峰，类名使用大驼峰，文件名使用kebab-case。
+- 提交信息建议英文+中文摘要："feat: add game list API / 新增游戏列表接口"。
+
+# 代码与项目结构
+- 前后端分离：`frontend/`、`backend/`、`database/`、`docs/`。
+- 严禁在仓库中提交密钥与密码：统一使用`.env`并加入`.gitignore`。
+- 数据库迁移统一放在`database/migrations/`，禁止直接在生产执行临时DDL。
+- 接口返回统一结构：`{ code, message, data }`，`code=0`表示成功。
+
+# Git 工作流
+- 分支命名：`feat/`、`fix/`、`chore/`、`docs/`、`refactor/`、`release/`。
+- 默认基线分支：`main`。
+- 合并前需通过基本检查：lint无误、单元测试通过（若存在）。
+
+# 任务与评审
+- 任务在`issues`或`TODO`中跟踪，优先写明验收标准。
+- 需求或数据模型变动需更新`docs/requirements.md`与`database/migrations/`。
+
+# 安全与合规
+- 禁止在日志/错误信息中输出敏感数据（密码、token、身份证号等）。
+- 密码使用安全哈希（如bcrypt），JWT/会话密钥存储在环境变量。
+- API需做基础速率限制与CORS白名单（上线前）。
+
+# 性能与扩展
+- 静态资源开启压缩与缓存；图片尽量使用WebP/AVIF。
+- 列表接口统一分页；避免一次性返回大结果集。
+- 预留多语言与多主题能力（非MVP强制）。
+
+# MCP 使用（MySQL）
+- 开发期可使用MCP对数据库进行读写；生产以后端ORM为准。
+- 危险操作（DROP/DELETE）默认关闭，按需临时开启并记录原因。
+
+# 提交规范（Commit）
+- 类型：`feat|fix|refactor|docs|test|chore|build|ci`。
+- 消息结构：`type(scope): subject`，必要时附带中文解释。
+
+# 审查清单（PR Checklist）
+- [ ] 代码自测通过，无明显警告。
+- [ ] 更新了相关文档与迁移脚本。
+- [ ] 涉及接口的，补充`docs/requirements.md`中的API描述。
+- [ ] 未提交任何敏感信息。
+
+
